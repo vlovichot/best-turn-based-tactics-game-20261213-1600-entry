@@ -57,7 +57,7 @@ function drawMap(ctx, g) {
       const { cx, cy } = tileCenter(x, y);
       if (t === 'F') drawTree(ctx, cx, cy, x * 7 + y * 13);
       if (t === 'H') drawHill(ctx, cx, cy);
-      if (t === '~') drawWave(ctx, cx, cy, g.time, x + y);
+      if (t === '~') { drawWave(ctx, cx, cy, g.time, x + y); if ((x * 3 + y) % 4 === 0) drawReeds(ctx, cx - 22, cy + 8, x + y); }
       if (t === '+') drawFort(ctx, px, py);
       if (t === '#') drawWall(ctx, px, py);
     }
@@ -96,6 +96,19 @@ function drawHill(ctx, cx, cy) {
   ctx.quadraticCurveTo(cx - 6, cy - 20, cx + 1, cy - 9);
   ctx.quadraticCurveTo(cx - 5, cy - 4, cx - 12, cy - 8);
   ctx.fill();
+}
+
+function drawReeds(ctx, cx, cy, seed) {
+  ctx.strokeStyle = '#2c4a34';
+  ctx.lineWidth = 2.6;
+  for (let i = -2; i <= 2; i++) {
+    const x = cx + i * 11 + (seed % 5);
+    ctx.beginPath();
+    ctx.moveTo(x, cy + 26);
+    ctx.quadraticCurveTo(x + i * 2, cy + 2, x + i * 4, cy - 20 - Math.abs(i) * -3);
+    ctx.stroke();
+  }
+  ctx.lineWidth = 1;
 }
 
 function drawWave(ctx, cx, cy, time, seed) {
