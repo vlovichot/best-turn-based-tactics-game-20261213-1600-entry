@@ -1,0 +1,5 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #14101d; font-family: Georgia, 'Times New Roman', serif; }
+#stage { width: min(100vw, calc(100vh * 16 / 9)); margin: 0 auto; }
+#board { display: block; width: 100%; height: auto; cursor: pointer; }
+#hint { color: #cdbfa5; text-align: center; padding: 8px 12px 12px; font-size: 15px; }
